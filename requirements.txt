@@ -1,0 +1,4 @@
+gradio
+pypdf
+huggingface_hub
+llama-cpp-python
