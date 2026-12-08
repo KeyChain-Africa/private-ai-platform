@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: solutech-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - solutech-net
+
+  solutech-ai:
+    build: .
+    container_name: solutech-ai-platform
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - QDRANT_URL=http://qdrant:6333
+      - HF_HOME=/app/models_cache
+    volumes:
+      - ./database:/app/database
+      - models_cache:/app/models_cache
+    depends_on:
+      - qdrant
+    networks:
+      - solutech-net
+
+volumes:
+  qdrant_data:
+  models_cache:
+
+networks:
+  solutech-net:
+    driver: bridge

@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+.git/
+database/solutech_enterprise.db
+database/qdrant_storage/
