@@ -1,3 +1,4 @@
+import os
 from typing import List, Dict
 from huggingface_hub import hf_hub_download
 from llama_cpp import Llama
@@ -22,10 +23,15 @@ PERSONAS = {
 }
 
 class LocalLLMEngine:
-    def __init__(self, repo_id: str = "Qwen/Qwen2.5-0.5B-Instruct-GGUF", filename: str = "qwen2.5-0.5b-instruct-q4_k_m.gguf"):
-        print(f"Chargement du modèle d'inférence local : {filename}...")
+    def __init__(self):
+        repo_id = os.getenv("LLM_REPO_ID", "Qwen/Qwen2.5-3B-Instruct-GGUF")
+        filename = os.getenv("LLM_FILENAME", "qwen2.5-3b-instruct-q4_k_m.gguf")
+        n_threads = int(os.getenv("LLM_THREADS", "4"))
+        n_ctx = int(os.getenv("LLM_CONTEXT_SIZE", "4096"))
+
+        print(f"Chargement du modèle serveur : {filename} ({n_threads} vCPU)...")
         model_path = hf_hub_download(repo_id=repo_id, filename=filename)
-        self.llm = Llama(model_path=model_path, n_ctx=4096, verbose=False)
+        self.llm = Llama(model_path=model_path, n_ctx=n_ctx, n_threads=n_threads, verbose=False)
 
     def generer_reponse(self, question: str, contextes: List[Dict], historique: List[Dict] = None, persona: str = "executif") -> str:
         identite = PERSONAS.get(persona, PERSONAS["executif"])
@@ -33,7 +39,7 @@ class LocalLLMEngine:
         if not contextes:
             prompt_systeme = (
                 f"{identite}\n"
-                "Aucun document interne autorisé ne correspond à cette question. "
+                "Aucun document interne autorisé ne correspond directement à cette question. "
                 "Indique poliment en français que tu n'as pas trouvé l'information dans les documents autorisés pour ce service."
             )
             contenu_user = question
