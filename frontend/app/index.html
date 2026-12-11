@@ -2,242 +2,133 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOLUTECH AI — Espace de Travail Sécurisé</title>
+<title>SOLUTECH AI — Assistant d'Entreprise</title>
 <style>
-:root {
-  --bg-page: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
-  --brand: #1d4ed8;
-  --brand-hover: #1e40af;
-  --brand-soft: #eff6ff;
-  --success: #059669;
-  --success-soft: #ecfdf5;
-  --danger: #dc2626;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-}
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
-body { background: var(--bg-page); color: var(--text-primary); height: 100vh; display: flex; overflow: hidden; -webkit-font-smoothing: antialiased; }
-
-/* Écran de Connexion Corporate */
-#login {
-  position: fixed; inset: 0; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-  z-index: 99; display: flex; align-items: center; justify-content: center; padding: 20px;
-}
-.lbox {
-  background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px;
-  padding: 44px; width: 100%; max-width: 440px; box-shadow: var(--shadow-lg);
-}
-.brand-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
-.brand-mark {
-  width: 40px; height: 40px; background: var(--brand); color: #fff; border-radius: 10px;
-  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px;
-}
-.lbox h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
-.lbox p { color: var(--text-secondary); font-size: 14px; line-height: 1.5; margin-bottom: 24px; }
-.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
-select, input[type="text"] {
-  width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--border-strong);
-  background: var(--bg-surface); color: var(--text-primary); font-size: 14px; outline: none; transition: 0.15s;
-}
-select:focus, input[type="text"]:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
-.btn-primary {
-  width: 100%; padding: 12px; border: none; border-radius: 8px; background: var(--brand); color: #fff;
-  font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 16px; transition: 0.15s;
-}
-.btn-primary:hover { background: var(--brand-hover); }
-
-/* Barre Latérale */
-.side {
-  width: 300px; background: var(--bg-surface); border-right: 1px solid var(--border);
-  display: flex; flex-direction: column; justify-content: space-between; padding: 20px; overflow-y: auto;
-}
-.logo { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-.logo-sq {
-  width: 34px; height: 34px; background: var(--brand); color: #fff; border-radius: 8px;
-  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;
-}
-.logo-info b { font-size: 15px; letter-spacing: -0.01em; display: block; }
-.logo-info span { font-size: 11px; color: var(--success); font-weight: 500; display: flex; align-items: center; gap: 5px; }
-.status-dot { width: 6px; height: 6px; background: var(--success); border-radius: 50%; }
-
-.newbtn {
-  margin-top: 16px; width: 100%; padding: 10px 14px; background: var(--brand); color: #fff;
-  border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: var(--shadow-sm);
-}
-.newbtn:hover { background: var(--brand-hover); }
-
-.stitle {
-  font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);
-  margin: 22px 0 8px; font-weight: 700;
-}
-.upbox {
-  background: var(--bg-page); border: 1px dashed var(--border-strong); border-radius: 10px; padding: 12px;
-}
-.fbtn {
-  background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-strong);
-  padding: 8px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; width: 100%; cursor: pointer;
-}
-.fbtn:hover { background: var(--bg-subtle); }
-#ustatus { font-size: 11px; margin-top: 8px; font-weight: 500; }
-
-.doc-item {
-  font-size: 12px; color: var(--text-secondary); padding: 7px 10px; background: var(--bg-page);
-  border-radius: 7px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;
-}
-.tag-dept {
-  background: var(--brand-soft); color: var(--brand); padding: 2px 7px; border-radius: 5px;
-  font-size: 10px; font-weight: 600;
-}
-.list-item {
-  padding: 8px 10px; border-radius: 7px; font-size: 13px; color: var(--text-secondary);
-  cursor: pointer; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.list-item:hover, .list-item.active { background: var(--bg-subtle); color: var(--text-primary); font-weight: 500; }
-
-.foot {
-  border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px;
-  display: flex; justify-content: space-between; align-items: center;
-}
-.user-meta b { font-size: 13px; display: block; }
-.user-meta span { font-size: 11px; color: var(--text-muted); }
-.lout {
-  background: var(--bg-surface); border: 1px solid var(--border-strong); color: var(--text-secondary);
-  padding: 6px 10px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 500;
-}
-.lout:hover { color: var(--danger); border-color: var(--danger); }
-
-/* Zone Principale */
-.main { flex: 1; display: flex; flex-direction: column; background: var(--bg-page); }
-.head {
-  height: 62px; background: var(--bg-surface); border-bottom: 1px solid var(--border);
-  padding: 0 28px; display: flex; align-items: center; justify-content: space-between;
-}
-.tabs { display: flex; gap: 6px; background: var(--bg-subtle); padding: 4px; border-radius: 9px; }
-.tab {
-  background: none; border: none; color: var(--text-secondary); padding: 6px 14px;
-  border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer;
-}
-.tab.active { background: var(--bg-surface); color: var(--text-primary); font-weight: 600; box-shadow: var(--shadow-sm); }
-
-.head-right { display: flex; align-items: center; gap: 12px; }
-#persona-sel { width: auto; margin: 0; padding: 7px 12px; font-size: 12px; font-weight: 500; background: var(--bg-page); }
-.sec-badge {
-  font-size: 11px; font-weight: 600; background: var(--success-soft); color: var(--success);
-  padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(5, 150, 105, 0.2);
-}
-
-.msgs { flex: 1; overflow-y: auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px; }
-.msg { max-width: 800px; width: 100%; margin: 0 auto; display: flex; gap: 14px; }
-.av {
-  width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 700; flex-shrink: 0;
-}
-.av.ai { background: var(--brand); color: #fff; }
-.av.user { background: #e2e8f0; color: var(--text-primary); }
-.body {
-  background: var(--bg-surface); border: 1px solid var(--border); padding: 16px 20px;
-  border-radius: 12px; font-size: 14px; line-height: 1.6; flex: 1; white-space: pre-wrap; box-shadow: var(--shadow-sm);
-}
-.msg.user .body { background: var(--brand-soft); border-color: rgba(29, 78, 216, 0.2); }
-
-.srcs { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; }
-.srcs-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
-
-.inarea { padding: 18px 24px; background: var(--bg-surface); border-top: 1px solid var(--border); }
-.inwrap {
-  max-width: 800px; margin: 0 auto; display: flex; gap: 10px; background: var(--bg-page);
-  border: 1px solid var(--border-strong); padding: 6px 8px; border-radius: 12px;
-}
-.inwrap input { margin: 0; border: none; background: none; box-shadow: none !important; }
-.sbtn {
-  background: var(--brand); color: #fff; border: none; padding: 9px 20px; border-radius: 8px;
-  font-weight: 600; font-size: 13px; cursor: pointer;
-}
-.sbtn:hover { background: var(--brand-hover); }
-
-#audit-view { display: none; flex: 1; padding: 32px; overflow-y: auto; }
-.audit-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); }
-th { background: var(--bg-subtle); color: var(--text-secondary); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+:root{--bg:#ffffff;--soft:#f8fafc;--hov:#f1f5f9;--brd:#e2e8f0;--txt:#0f172a;--sec:#475569;--mut:#94a3b8;--pri:#1d4ed8;--prih:#1e40af;--ok:#059669;--err:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--txt);height:100vh;display:flex;overflow:hidden}
+#login{position:fixed;inset:0;background:var(--soft);z-index:100;display:flex;align-items:center;justify-content:center}
+.lbox{background:var(--bg);border:1px solid var(--brd);border-radius:16px;padding:40px;width:400px;box-shadow:0 12px 30px rgba(15,23,42,.06)}
+.lbadge{width:38px;height:38px;background:var(--pri);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;margin-bottom:20px}
+.lbox h1{font-size:20px;margin-bottom:6px}
+.lbox p{color:var(--sec);font-size:13px;line-height:1.5;margin-bottom:24px}
+select,input[type="text"]{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--brd);background:var(--bg);color:var(--txt);font-size:13px;outline:none}
+.btn-main{width:100%;padding:11px;border:none;border-radius:10px;background:var(--pri);color:#fff;font-weight:600;font-size:13px;cursor:pointer;margin-top:14px}
+.side{width:260px;background:var(--soft);border-right:1px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between;padding:16px;transition:.2s;overflow:hidden}
+.side.collapsed{width:0;padding:0;border:none}
+.brand-row{display:flex;align-items:center;gap:10px;padding-bottom:16px;font-weight:700;font-size:14px}
+.brand-sq{width:28px;height:28px;background:var(--pri);color:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.new-btn{width:100%;padding:9px 12px;background:var(--bg);border:1px solid var(--brd);border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between}
+.hlabel{font-size:11px;font-weight:600;color:var(--mut);margin:20px 4px 8px}
+#conv-list{flex:1;overflow-y:auto}
+.citem{padding:8px 10px;border-radius:8px;font-size:13px;color:var(--sec);cursor:pointer;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.citem:hover,.citem.active{background:var(--hov);color:var(--txt);font-weight:500}
+.sfoot{border-top:1px solid var(--brd);padding-top:12px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.ibtn{background:none;border:1px solid var(--brd);color:var(--sec);padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ibtn:hover{background:var(--hov);color:var(--txt)}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{height:56px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--brd)}
+.tgroup{display:flex;align-items:center;gap:10px}
+.pill-ok{font-size:11px;color:var(--ok);background:#ecfdf5;padding:4px 10px;border-radius:20px;font-weight:600}
+.bcnt{background:#eff6ff;color:var(--pri);font-size:11px;font-weight:700;padding:1px 6px;border-radius:10px}
+.msgs{flex:1;overflow-y:auto;padding:28px 20px;display:flex;flex-direction:column;gap:20px}
+.msg{max-width:740px;width:100%;margin:0 auto;display:flex;gap:14px}
+.av{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.av.ai{background:var(--pri);color:#fff} .av.user{background:var(--hov);border:1px solid var(--brd)}
+.mbody{flex:1;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.msg.user .mbody{background:var(--soft);border:1px solid var(--brd);padding:12px 16px;border-radius:12px}
+.cwrap{padding:12px 20px 22px}
+.comp{max-width:740px;margin:0 auto;border:1px solid #cbd5e1;border-radius:14px;padding:10px 12px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.comp input{border:none;padding:4px 4px 10px;font-size:14px}
+.cbar{display:flex;align-items:center;justify-content:space-between;padding-top:6px;border-top:1px solid var(--hov)}
+.msel{width:auto;padding:4px 8px;font-size:12px;border-radius:6px;background:var(--soft);color:var(--sec)}
+.sbtn{background:var(--pri);color:#fff;border:none;padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.3);z-index:50;display:none;justify-content:flex-end}
+.drawer{width:400px;max-width:90vw;background:var(--bg);height:100%;padding:24px;display:flex;flex-direction:column;overflow-y:auto}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--brd);margin-bottom:18px}
+.uzone{background:var(--soft);border:1px dashed #cbd5e1;border-radius:12px;padding:14px;margin-bottom:18px}
+.drow{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border:1px solid var(--brd);border-radius:9px;margin-bottom:8px;font-size:13px}
+.dpill{font-size:11px;background:var(--soft);color:var(--sec);padding:2px 8px;border-radius:6px;font-weight:600}
 </style>
 </head>
 <body>
+<div id="login"><div class="lbox">
+<div class="lbadge">S</div><h1>SOLUTECH AI</h1>
+<p>Espace de travail intelligent et souverain. Sélectionnez votre profil pour accéder à vos documents.</p>
+<select id="usel">
+<option value="token-admin">Administrateur — Accès Global & Audit</option>
+<option value="token-tech">Ingénieur IT — Service Technique</option>
+<option value="token-rh">Responsable RH — Ressources Humaines</option>
+<option value="token-com">Commercial — Service Ventes</option>
+</select>
+<button class="btn-main" id="btn-login" onclick="login()">Continuer</button>
+</div></div>
 
-<div id="login">
-  <div class="lbox">
-    <div class="brand-header">
-      <div class="brand-mark">S</div>
-      <div>
-        <div style="font-weight:700;font-size:15px;">SOLUTECH AI</div>
-        <div style="font-size:12px;color:var(--text-muted);">Plateforme Souveraine d'Entreprise</div>
-      </div>
-    </div>
-    <h1>Connexion sécurisée</h1>
-    <p>Sélectionnez votre profil métier pour accéder aux bases documentaires autorisées par votre direction.</p>
-    <label class="field-label">Profil Collaborateur (RBAC)</label>
-    <select id="usel" style="margin-bottom:4px;">
-      <option value="token-admin">Administrateur Système — Accès Global & Audit</option>
-      <option value="token-tech">Ingénieur IT — Technique & Général</option>
-      <option value="token-rh">Responsable RH — Ressources Humaines & Général</option>
-      <option value="token-com">Chargé Commercial — Commercial & Général</option>
-    </select>
-    <button class="btn-primary" id="btn-login">Ouvrir la session</button>
-  </div>
+<aside class="side" id="sidebar">
+<div style="display:flex;flex-direction:column;flex:1;overflow:hidden">
+<div class="brand-row"><div class="brand-sq">S</div><span>SOLUTECH AI</span></div>
+<button class="new-btn" id="btn-new"><span>Nouvelle discussion</span><span>+</span></button>
+<div class="hlabel">Discussions récentes</div>
+<div id="conv-list"></div>
 </div>
+<div class="sfoot"><div><b id="uname">User</b><br><span id="urole" style="color:var(--mut)">Role</span></div>
+<button class="ibtn" onclick="location.reload()">Quitter</button></div>
+</aside>
 
-<aside class="side">
-  <div>
-    <div class="logo">
-      <div class="logo-sq">S</div>
+<main class="main">
+<header class="topbar">
+<div class="tgroup">
+<button class="ibtn" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">☰</button>
+<span class="pill-ok">● Serveur Privé • Qwen 2.5 (3B)</span>
+</div>
+<div class="tgroup">
+<button class="ibtn" onclick="ouvrirDrawer('docs')">Base documentaire <span class="bcnt" id="doc-count">0</span></button>
+<button class="ibtn" id="btn-audit" style="display:none" onclick="ouvrirDrawer('audit')">Audit</button>
+</div>
+</header>
 
-Use code with caution.
-SOLUTECH AI
-Infrastructure Locale Active
+<div class="msgs" id="msgs"></div>
 
-+ Nouvelle discussion
-Ingestion Documentaire
+<div class="cwrap"><div class="comp">
+<input type="text" id="qin" placeholder="Posez une question sur les documents de votre service...">
+<div class="cbar">
+<div class="tgroup">
+<select id="persona-sel" class="msel">
+<option value="executif">Assistant Exécutif</option>
+<option value="technique">Architecte Technique</option>
+<option value="conformite">Auditeur RH & Conformité</option>
+<option value="pedagogue">Formateur Pédagogique</option>
+</select>
+<span id="target-badge" style="display:none;font-size:11px;background:#eff6ff;color:#1d4ed8;padding:3px 8px;border-radius:6px;font-weight:600">
+<span id="target-name"></span> <b onclick="ciblerDoc('all')" style="cursor:pointer;margin-left:4px">×</b>
+</span>
+</div>
+<button class="sbtn" id="sbtn">Envoyer</button>
+</div></div></div>
+</main>
 
+<div class="overlay" id="drawer-docs" onclick="if(event.target===this)fermerDrawers()"><div class="drawer">
+<div class="dhead"><h3>Base Documentaire</h3><button class="ibtn" onclick="fermerDrawers()">Fermer</button></div>
+<div class="uzone">
+<select id="dsel" style="margin-bottom:10px;padding:8px">
+<option value="general">Service : Général (Tous)</option>
+<option value="Technique">Service : Technique</option>
+<option value="RH">Service : Ressources Humaines</option>
+<option value="Commercial">Service : Commercial</option>
+</select>
+<input type="file" id="fin" accept=".pdf,.docx,.txt,.md,.csv" style="display:none">
+<button class="btn-main" style="margin-top:0" onclick="document.getElementById('fin').click()">Importer un fichier (PDF, DOCX, TXT)</button>
+<div id="ustatus" style="font-size:12px;margin-top:8px"></div>
+</div>
+<div class="hlabel" style="margin-top:0">Documents indexés (cliquer pour cibler)</div>
+<div id="doc-list"></div>
+</div></div>
 
-Périmètre : Général
-Périmètre : Technique
-Périmètre : Ressources Humaines
-Périmètre : Commercial
+<div class="overlay" id="drawer-audit" onclick="if(event.target===this)fermerDrawers()"><div class="drawer">
+<div class="dhead"><h3>Journal d'Audit Sécurité</h3><button class="ibtn" onclick="fermerDrawers()">Fermer</button></div>
+<div id="audit-list"></div>
+</div></div>
 
-
-Importer un document (PDF, DOCX)
-
-Documents Indexés (0)
-Historique Récent
-
-Utilisateur
-Service
-
-Déconnexion
-
-Assistant Documentaire
-Journal d'Audit
-
-
-
-Mode : Assistant Exécutif
-Mode : Architecte Technique
-Mode : Auditeur Conformité & RH
-Mode : Formateur Interne
-
-On-Premise • Confidentiel
-
-Envoyer
-
-Journal d'Audit et Conformité
-Traçabilité complète des connexions, indexations et requêtes effectuées sur la plateforme.
-Horodatage	Collaborateur	Événement	Détails
+<script src="/app.js"></script>
+</body>
+</html>
