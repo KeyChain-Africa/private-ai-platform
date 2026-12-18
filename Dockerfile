@@ -2,15 +2,9 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-# Dépendances système requises pour compiler llama-cpp-python proprement
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    cmake \
-    curl \
+    build-essential cmake gcc g++ \
     && rm -rf /var/lib/apt/lists/*
-
-# Installation de PyTorch CPU léger avant les autres dépendances
-RUN pip install --no-cache-dir torch --index-url https://pytorch.org
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt

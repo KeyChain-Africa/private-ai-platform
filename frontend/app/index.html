@@ -2,95 +2,106 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<title>SOLUTECH AI — Assistant d'Entreprise</title>
+<title>SUNIA — IA Souveraine d'Entreprise</title>
 <style>
-:root{--bg:#ffffff;--soft:#f8fafc;--hov:#f1f5f9;--brd:#e2e8f0;--txt:#0f172a;--sec:#475569;--mut:#94a3b8;--pri:#1d4ed8;--prih:#1e40af;--ok:#059669;--err:#dc2626}
+:root{--bg:#ffffff;--pan:#f8fafc;--crd:#ffffff;--hov:#fef2f2;--brd:#e2e8f0;--txt:#0f172a;--sec:#475569;--mut:#94a3b8;--pri:#dc2626;--pri2:#991b1b;--ok:#059669;--err:#dc2626}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:var(--bg);color:var(--txt);height:100vh;display:flex;overflow:hidden}
-#login{position:fixed;inset:0;background:var(--soft);z-index:100;display:flex;align-items:center;justify-content:center}
-.lbox{background:var(--bg);border:1px solid var(--brd);border-radius:16px;padding:40px;width:400px;box-shadow:0 12px 30px rgba(15,23,42,.06)}
-.lbadge{width:38px;height:38px;background:var(--pri);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;margin-bottom:20px}
-.lbox h1{font-size:20px;margin-bottom:6px}
-.lbox p{color:var(--sec);font-size:13px;line-height:1.5;margin-bottom:24px}
-select,input[type="text"]{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--brd);background:var(--bg);color:var(--txt);font-size:13px;outline:none}
-.btn-main{width:100%;padding:11px;border:none;border-radius:10px;background:var(--pri);color:#fff;font-weight:600;font-size:13px;cursor:pointer;margin-top:14px}
-.side{width:260px;background:var(--soft);border-right:1px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between;padding:16px;transition:.2s;overflow:hidden}
-.side.collapsed{width:0;padding:0;border:none}
-.brand-row{display:flex;align-items:center;gap:10px;padding-bottom:16px;font-weight:700;font-size:14px}
-.brand-sq{width:28px;height:28px;background:var(--pri);color:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center}
-.new-btn{width:100%;padding:9px 12px;background:var(--bg);border:1px solid var(--brd);border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between}
-.hlabel{font-size:11px;font-weight:600;color:var(--mut);margin:20px 4px 8px}
+#login{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top,#fee2e2 0%,#ffffff 70%)}
+.lbox{background:#ffffff;border:1px solid var(--brd);border-radius:20px;padding:40px;width:410px;box-shadow:0 20px 45px rgba(220,38,38,.08)}
+.lbadge{width:44px;height:44px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;margin-bottom:18px}
+.lbox h1{font-size:24px;margin-bottom:8px} .lbox p{color:var(--sec);font-size:13.5px;line-height:1.5;margin-bottom:22px}
+select,input[type="text"]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--brd);background:var(--crd);color:var(--txt);font-size:13.5px;outline:none}
+.btn-main{width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:600;font-size:14px;cursor:pointer;margin-top:16px}
+.side{width:280px;background:var(--pan);border-right:1px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between;padding:18px;transition:.2s}
+.side.collapsed{width:0;padding:0;border:none;overflow:hidden}
+.brand-row{display:flex;align-items:center;gap:12px;padding-bottom:18px;font-weight:800;font-size:17px}
+.brand-sq{width:32px;height:32px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.new-btn{width:100%;padding:11px 14px;background:#fff;border:1px solid var(--brd);color:var(--txt);border-radius:11px;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between}
+.new-btn:hover{border-color:var(--pri);background:var(--hov)}
+.hlabel{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--mut);margin:20px 4px 10px}
 #conv-list{flex:1;overflow-y:auto}
-.citem{padding:8px 10px;border-radius:8px;font-size:13px;color:var(--sec);cursor:pointer;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.citem:hover,.citem.active{background:var(--hov);color:var(--txt);font-weight:500}
-.sfoot{border-top:1px solid var(--brd);padding-top:12px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
-.ibtn{background:none;border:1px solid var(--brd);color:var(--sec);padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.ibtn:hover{background:var(--hov);color:var(--txt)}
-.main{flex:1;display:flex;flex-direction:column;min-width:0}
-.topbar{height:56px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--brd)}
-.tgroup{display:flex;align-items:center;gap:10px}
-.pill-ok{font-size:11px;color:var(--ok);background:#ecfdf5;padding:4px 10px;border-radius:20px;font-weight:600}
-.bcnt{background:#eff6ff;color:var(--pri);font-size:11px;font-weight:700;padding:1px 6px;border-radius:10px}
-.msgs{flex:1;overflow-y:auto;padding:28px 20px;display:flex;flex-direction:column;gap:20px}
-.msg{max-width:740px;width:100%;margin:0 auto;display:flex;gap:14px}
-.av{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
-.av.ai{background:var(--pri);color:#fff} .av.user{background:var(--hov);border:1px solid var(--brd)}
-.mbody{flex:1;font-size:14px;line-height:1.6;white-space:pre-wrap}
-.msg.user .mbody{background:var(--soft);border:1px solid var(--brd);padding:12px 16px;border-radius:12px}
-.cwrap{padding:12px 20px 22px}
-.comp{max-width:740px;margin:0 auto;border:1px solid #cbd5e1;border-radius:14px;padding:10px 12px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
-.comp input{border:none;padding:4px 4px 10px;font-size:14px}
-.cbar{display:flex;align-items:center;justify-content:space-between;padding-top:6px;border-top:1px solid var(--hov)}
-.msel{width:auto;padding:4px 8px;font-size:12px;border-radius:6px;background:var(--soft);color:var(--sec)}
-.sbtn{background:var(--pri);color:#fff;border:none;padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
-.overlay{position:fixed;inset:0;background:rgba(15,23,42,.3);z-index:50;display:none;justify-content:flex-end}
-.drawer{width:400px;max-width:90vw;background:var(--bg);height:100%;padding:24px;display:flex;flex-direction:column;overflow-y:auto}
-.dhead{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--brd);margin-bottom:18px}
-.uzone{background:var(--soft);border:1px dashed #cbd5e1;border-radius:12px;padding:14px;margin-bottom:18px}
-.drow{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border:1px solid var(--brd);border-radius:9px;margin-bottom:8px;font-size:13px}
-.dpill{font-size:11px;background:var(--soft);color:var(--sec);padding:2px 8px;border-radius:6px;font-weight:600}
+.citem{padding:9px 10px;border-radius:9px;font-size:13px;color:var(--sec);cursor:pointer;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.citem:hover,.citem.active{background:var(--hov);color:var(--txt)}
+.citem.active{border-left:3px solid var(--pri)}
+.del-conv{background:none;border:none;color:var(--mut);cursor:pointer;font-size:16px;padding:0 5px}
+.del-conv:hover{color:var(--err)}
+.sfoot{border-top:1px solid var(--brd);padding-top:14px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px}
+.ibtn{background:#fff;border:1px solid var(--brd);color:var(--sec);padding:7px 12px;border-radius:9px;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.ibtn:hover{background:var(--hov);color:var(--pri);border-color:#fecaca}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;background:radial-gradient(circle at 50% 0%,#fef2f2 0%,#ffffff 45%)}
+.topbar{height:60px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--brd);background:#fff}
+.tgroup{display:flex;align-items:center;gap:12px}
+.pill-ok{font-size:12px;color:var(--ok);background:#ecfdf5;border:1px solid #a7f3d0;padding:4px 12px;border-radius:20px;font-weight:600}
+.bcnt{background:var(--pri);color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px}
+.msgs{flex:1;overflow-y:auto;padding:30px 24px;display:flex;flex-direction:column;gap:22px}
+.msg{max-width:780px;width:100%;margin:0 auto;display:flex;gap:14px}
+.av{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.av.ai{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff} .av.user{background:var(--pan);border:1px solid var(--brd);color:var(--sec)}
+.mbody{flex:1;font-size:14.5px;line-height:1.65;white-space:pre-wrap}
+.msg.user .mbody{background:var(--pan);border:1px solid var(--brd);padding:13px 18px;border-radius:14px}
+.cwrap{padding:14px 24px 24px}
+.comp{max-width:780px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:12px 14px;box-shadow:0 8px 25px rgba(15,23,42,.05)}
+.comp input{border:none;background:transparent;padding:4px 4px 12px;font-size:14.5px}
+.cbar{display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--brd)}
+.msel{width:auto;padding:6px 10px;font-size:12.5px;border-radius:8px;background:var(--pan);color:var(--sec)}
+.sbtn{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:none;padding:8px 18px;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.4);z-index:50;display:none;justify-content:flex-end}
+.drawer{width:420px;max-width:92vw;background:#fff;border-left:1px solid var(--brd);height:100%;padding:26px;display:flex;flex-direction:column;overflow-y:auto}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--brd);margin-bottom:20px}
+.uzone{background:var(--pan);border:1px dashed #cbd5e1;border-radius:14px;padding:16px;margin-bottom:20px}
+.drow{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:#fff;border:1px solid var(--brd);border-radius:10px;margin-bottom:8px;font-size:13px}
+.dpill{font-size:11px;background:#fee2e2;color:#dc2626;padding:3px 8px;border-radius:6px;font-weight:600}
 </style>
 </head>
 <body>
 <div id="login"><div class="lbox">
-<div class="lbadge">S</div><h1>SOLUTECH AI</h1>
-<p>Espace de travail intelligent et souverain. Sélectionnez votre profil pour accéder à vos documents.</p>
-<select id="usel">
-<option value="token-admin">Administrateur — Accès Global & Audit</option>
-<option value="token-tech">Ingénieur IT — Service Technique</option>
-<option value="token-rh">Responsable RH — Ressources Humaines</option>
-<option value="token-com">Commercial — Service Ventes</option>
-</select>
-<button class="btn-main" id="btn-login" onclick="login()">Continuer</button>
+<div class="lbadge">S</div><h1>SUNIA</h1>
+<p>Plateforme d'intelligence artificielle souveraine. Authentifiez-vous pour accéder à vos espaces documentaires.</p>
+<div style="margin-bottom:12px">
+  <label style="display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:5px">Identifiant collaborateur</label>
+  <input type="text" id="login-user" placeholder="ex: admin.solutech" autocomplete="username">
+</div>
+<div style="margin-bottom:6px">
+  <label style="display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:5px">Mot de passe</label>
+  <input type="password" id="login-pass" placeholder="••••••••••••" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;color:#0f172a;font-size:13.5px;outline:none" autocomplete="current-password">
+</div>
+<div id="login-err" style="color:#dc2626;font-size:12.5px;margin-top:8px;min-height:18px;font-weight:500"></div>
+<button class="btn-main" id="btn-login" onclick="login()">Se connecter</button>
+<div style="margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0;font-size:11.5px;color:#64748b;line-height:1.5">
+  <b>Comptes de test configurés :</b><br>
+  • <code>admin.solutech</code> / <code>Admin@2026!</code><br>
+  • <code>ingenieur.it</code> / <code>Tech@2026!</code><br>
+  • <code>responsable.rh</code> / <code>Rh@2026!</code>
+</div>
 </div></div>
 
 <aside class="side" id="sidebar">
 <div style="display:flex;flex-direction:column;flex:1;overflow:hidden">
-<div class="brand-row"><div class="brand-sq">S</div><span>SOLUTECH AI</span></div>
-<button class="new-btn" id="btn-new"><span>Nouvelle discussion</span><span>+</span></button>
-<div class="hlabel">Discussions récentes</div>
+<div class="brand-row"><div class="brand-sq">S</div><span>SUNIA</span></div>
+<button class="new-btn" id="btn-new"><span>Nouvelle discussion</span><span style="color:var(--pri)">+</span></button>
+<div class="hlabel">Historique</div>
 <div id="conv-list"></div>
 </div>
-<div class="sfoot"><div><b id="uname">User</b><br><span id="urole" style="color:var(--mut)">Role</span></div>
-<button class="ibtn" onclick="location.reload()">Quitter</button></div>
+<div class="sfoot"><div><b id="uname">Utilisateur</b><br><span id="urole" style="color:var(--mut)">Service</span></div>
+<button class="ibtn" onclick="logout()">Quitter</button></div>
 </aside>
 
 <main class="main">
 <header class="topbar">
 <div class="tgroup">
 <button class="ibtn" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">☰</button>
-<span class="pill-ok">● Serveur Privé • Qwen 2.5 (3B)</span>
+<span class="pill-ok">● SUNIA Privé • Actif</span>
 </div>
 <div class="tgroup">
 <button class="ibtn" onclick="ouvrirDrawer('docs')">Base documentaire <span class="bcnt" id="doc-count">0</span></button>
+<button class="ibtn" id="btn-users" style="display:none" onclick="ouvrirDrawer('users')">Utilisateurs</button>
 <button class="ibtn" id="btn-audit" style="display:none" onclick="ouvrirDrawer('audit')">Audit</button>
 </div>
 </header>
-
 <div class="msgs" id="msgs"></div>
-
 <div class="cwrap"><div class="comp">
-<input type="text" id="qin" placeholder="Posez une question sur les documents de votre service...">
+<input type="text" id="qin" placeholder="Interrogez SUNIA sur les documents de votre service...">
 <div class="cbar">
 <div class="tgroup">
 <select id="persona-sel" class="msel">
@@ -99,7 +110,7 @@ select,input[type="text"]{width:100%;padding:11px 14px;border-radius:10px;border
 <option value="conformite">Auditeur RH & Conformité</option>
 <option value="pedagogue">Formateur Pédagogique</option>
 </select>
-<span id="target-badge" style="display:none;font-size:11px;background:#eff6ff;color:#1d4ed8;padding:3px 8px;border-radius:6px;font-weight:600">
+<span id="target-badge" style="display:none;font-size:11px;background:#fee2e2;color:#dc2626;padding:4px 8px;border-radius:6px;font-weight:600">
 <span id="target-name"></span> <b onclick="ciblerDoc('all')" style="cursor:pointer;margin-left:4px">×</b>
 </span>
 </div>
@@ -110,14 +121,14 @@ select,input[type="text"]{width:100%;padding:11px 14px;border-radius:10px;border
 <div class="overlay" id="drawer-docs" onclick="if(event.target===this)fermerDrawers()"><div class="drawer">
 <div class="dhead"><h3>Base Documentaire</h3><button class="ibtn" onclick="fermerDrawers()">Fermer</button></div>
 <div class="uzone">
-<select id="dsel" style="margin-bottom:10px;padding:8px">
+<select id="dsel" style="margin-bottom:10px;padding:9px">
 <option value="general">Service : Général (Tous)</option>
 <option value="Technique">Service : Technique</option>
 <option value="RH">Service : Ressources Humaines</option>
 <option value="Commercial">Service : Commercial</option>
 </select>
-<input type="file" id="fin" accept=".pdf,.docx,.txt,.md,.csv" style="display:none">
-<button class="btn-main" style="margin-top:0" onclick="document.getElementById('fin').click()">Importer un fichier (PDF, DOCX, TXT)</button>
+<input type="file" id="fin" accept=".pdf,.docx,.xlsx,.pptx,.txt,.md,.csv" style="display:none">
+<button class="btn-main" style="margin-top:0" onclick="document.getElementById('fin').click()">Importer un fichier (PDF, Word, Excel, PPT)</button>
 <div id="ustatus" style="font-size:12px;margin-top:8px"></div>
 </div>
 <div class="hlabel" style="margin-top:0">Documents indexés (cliquer pour cibler)</div>
@@ -127,6 +138,26 @@ select,input[type="text"]{width:100%;padding:11px 14px;border-radius:10px;border
 <div class="overlay" id="drawer-audit" onclick="if(event.target===this)fermerDrawers()"><div class="drawer">
 <div class="dhead"><h3>Journal d'Audit Sécurité</h3><button class="ibtn" onclick="fermerDrawers()">Fermer</button></div>
 <div id="audit-list"></div>
+</div></div>
+
+
+<div class="overlay" id="drawer-users" onclick="if(event.target===this)fermerDrawers()"><div class="drawer">
+<div class="dhead"><h3>Gestion des Collaborateurs</h3><button class="ibtn" onclick="fermerDrawers()">Fermer</button></div>
+<div class="uzone">
+  <input type="text" id="nu-name" placeholder="Identifiant (ex: jean.dupont)" style="margin-bottom:8px;padding:9px">
+  <input type="password" id="nu-pass" placeholder="Mot de passe" style="margin-bottom:8px;padding:9px;width:100%;border-radius:10px;border:1px solid #e2e8f0">
+  <input type="text" id="nu-role" placeholder="Poste (ex: Chef de Projet)" style="margin-bottom:8px;padding:9px">
+  <select id="nu-dept" style="margin-bottom:10px;padding:9px">
+    <option value="general">Accès : Général uniquement</option>
+    <option value="general,Technique">Accès : Général + Technique</option>
+    <option value="general,RH">Accès : Général + RH</option>
+    <option value="general,Commercial">Accès : Général + Commercial</option>
+    <option value="all">Accès : Administrateur Global</option>
+  </select>
+  <button class="btn-main" style="margin-top:0" onclick="creerUtilisateur()">Créer le compte</button>
+</div>
+<div class="hlabel" style="margin-top:0">Comptes actifs</div>
+<div id="users-list"></div>
 </div></div>
 
 <script src="/app.js"></script>
